@@ -1,5 +1,6 @@
 package com.dev.blog.domain;
 
+import com.dev.blog.enums.PostStatus;
 import jakarta.persistence.*;
 import lombok.*;
 import org.springframework.cglib.core.Local;
