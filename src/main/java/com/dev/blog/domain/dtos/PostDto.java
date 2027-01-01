@@ -19,8 +19,9 @@ public class PostDto {
     private String title;
     private String content;
     // TODO: Author
+    private AuthorDto author;
     private CategoryDto category;
-    Set<TagResponse> tags;
+    Set<TagDto> tags;
     private Integer readingTime;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;

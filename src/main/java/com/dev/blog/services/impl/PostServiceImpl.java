@@ -1,0 +1,48 @@
+package com.dev.blog.services.impl;
+
+import com.dev.blog.domain.Category;
+import com.dev.blog.domain.Post;
+import com.dev.blog.domain.Tag;
+import com.dev.blog.enums.PostStatus;
+import com.dev.blog.repository.PostRepository;
+import com.dev.blog.services.CategoryService;
+import com.dev.blog.services.PostService;
+import com.dev.blog.services.TagService;
+
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+import java.util.UUID;
+
+@Service
+@RequiredArgsConstructor
+public class PostServiceImpl implements PostService {
+    private final PostRepository postRepository;
+    private final CategoryService categoryService;
+    private final TagService tagService;
+
+    @Override
+    @Transactional(readOnly=true)
+    public List<Post> getAllPosts(UUID categoryId, UUID tagId) {
+        if (categoryId != null && tagId != null) {
+            Category category = categoryService.getCategoryById(categoryId);
+            Tag tag = tagService.getTagById(tagId);
+            return postRepository.findAllByStatusAndCategoryAndTagsContaining(PostStatus.PUBLISHED, category, tag);
+        }
+        if (categoryId != null) {
+            Category category = categoryService.getCategoryById(categoryId);
+            return postRepository.findAllByStatusAndCategory(PostStatus.PUBLISHED, category);
+        }
+
+        if (tagId != null) {
+            Tag tag = tagService.getTagById(tagId);
+            return postRepository.findAllByStatusAndTagsContaining(PostStatus.PUBLISHED, tag);
+        }
+
+        return postRepository.findAllByStatus(PostStatus.PUBLISHED);
+    }
+
+
+}
