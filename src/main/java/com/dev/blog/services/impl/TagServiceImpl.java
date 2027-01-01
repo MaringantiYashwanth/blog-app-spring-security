@@ -57,4 +57,13 @@ public class TagServiceImpl implements TagService {
                 .orElseThrow(() ->
                         new EntityNotFoundException("Tag not found with id " + id));
     }
+
+    @Override
+    public List<Tag> getTagsByIds(Set<UUID> tagIds) {
+        List<Tag> foundTags = tagRepository.findAllById(tagIds);
+        if (foundTags.size() != tagIds.size()) {
+            throw new EntityNotFoundException("Not all specified Tag IDs exist.");
+        }
+        return  foundTags;
+    }
 }
